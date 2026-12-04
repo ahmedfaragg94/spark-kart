@@ -92,14 +92,26 @@ const KT_HALF = 9;        // half road width
 const KT_WALL = 10.6;     // wall offset from center
 const KT_THEMES = [
   { name: '\u{1F36C} مرج الحلوى', sky: 0x8fd8ff, fog: 0x8fd8ff, near: 90, far: 430, ground: 0x7be070, road: 0x4b5170, road2: 0x565d7e,
-    wall: [0xff5a8a, 0xffffff], hemi: [0xffffff, 0x88c488, 1.25], sun: [0xfff3d6, 1.5], scen: 'trees', scale: 0.72,
+    wall: [0xff5a8a, 0xffffff], hemi: [0xffffff, 0x88c488, 1.25], sun: [0xfff3d6, 1.5], id: 'meadow', access: 'free', scen: 'trees', scale: 0.72,
     pts: [[0, -200], [150, -170], [230, -40], [190, 110], [60, 170], [-70, 120], [-150, 180], [-250, 90], [-210, -60], [-100, -110]] },
   { name: '\u{1F303} مدينة النيون', sky: 0x1a1f55, fog: 0x1a1f55, near: 70, far: 330, ground: 0x151a45, road: 0x2b3470, road2: 0x353f85,
-    wall: [0x19e0ff, 0xff4fd8], hemi: [0xdfe6ff, 0x4a3f86, 1.5], sun: [0xcfd8ff, 1.0], scen: 'pylons', scale: 0.74,
+    wall: [0x19e0ff, 0xff4fd8], hemi: [0xdfe6ff, 0x4a3f86, 1.5], sun: [0xcfd8ff, 1.0], id: 'neon', access: 'free', scen: 'pylons', scale: 0.74,
     pts: [[0, -180], [120, -200], [220, -120], [240, 0], [150, 60], [200, 160], [80, 230], [-40, 170], [-30, 60], [-140, 0], [-120, -100]] },
   { name: '\u{1F3DC}️ وادي الغروب', sky: 0xffb27a, fog: 0xffc08a, near: 90, far: 420, ground: 0xe9a65f, road: 0x5a4a66, road2: 0x66557a,
-    wall: [0xff7a3c, 0xffe9b0], hemi: [0xfff0dd, 0xc07a50, 1.3], sun: [0xffd2a0, 1.6], scen: 'rocks', scale: 0.74,
-    pts: [[0, -150], [160, -150], [250, -50], [150, 30], [250, 130], [120, 220], [-20, 150], [-120, 230], [-240, 140], [-180, 0], [-250, -110], [-120, -170]] }
+    wall: [0xff7a3c, 0xffe9b0], hemi: [0xfff0dd, 0xc07a50, 1.3], sun: [0xffd2a0, 1.6], id: 'canyon', access: 'free', scen: 'rocks', scale: 0.74,
+    pts: [[0, -150], [160, -150], [250, -50], [150, 30], [250, 130], [120, 220], [-20, 150], [-120, 230], [-240, 140], [-180, 0], [-250, -110], [-120, -170]] },
+  { name: '\u2744\uFE0F جبال الثلج', id: 'snow', access: 'coins', cost: 350, sky: 0xcfe9ff, fog: 0xdcefff, near: 90, far: 430, ground: 0xf2f8ff, road: 0x4a5a80, road2: 0x56688f,
+    wall: [0x39b8ff, 0xffffff], hemi: [0xffffff, 0xa9c6e8, 1.35], sun: [0xffffff, 1.4], scen: 'snow', scale: 0.74,
+    pts: [[0, -170], [140, -190], [250, -90], [220, 40], [110, 90], [120, 190], [0, 240], [-110, 180], [-90, 60], [-210, 30], [-240, -90], [-130, -150]] },
+  { name: '\u{1F334} الجزيرة الاستوائية', id: 'beach', access: 'coins', cost: 700, sky: 0x7fe6ff, fog: 0xa6efff, near: 100, far: 440, ground: 0xffe7a3, road: 0x4b4f66, road2: 0x585d78,
+    wall: [0x19d3c0, 0xffffff], hemi: [0xffffff, 0xe8d08a, 1.3], sun: [0xfff5d0, 1.6], scen: 'palms', scale: 0.74,
+    pts: [[0, -200], [180, -160], [260, 0], [160, 100], [210, 200], [60, 250], [-60, 160], [-180, 230], [-270, 100], [-170, -10], [-260, -120], [-130, -190]] },
+  { name: '\u{1F30C} مدار الفضاء', id: 'space', access: 'premium', sky: 0x0a0630, fog: 0x1a0f4a, near: 70, far: 360, ground: 0x0d0a30, road: 0x3a2a8a, road2: 0x4a38a8,
+    wall: [0xb14cff, 0x4de8ff], hemi: [0xe6dcff, 0x4a2f9a, 1.5], sun: [0xe0d0ff, 1.1], scen: 'crystals', scale: 0.74,
+    pts: [[0, -210], [130, -210], [240, -130], [230, -10], [120, 30], [170, 120], [100, 230], [-30, 200], [-60, 100], [-170, 150], [-260, 60], [-200, -70], [-110, -130]] },
+  { name: '\u{1F30B} وادي البراكين', id: 'volcano', access: 'premium', sky: 0x3a0f10, fog: 0x4d1a14, near: 70, far: 360, ground: 0x2a1210, road: 0x4a3236, road2: 0x573b40,
+    wall: [0xff5a1f, 0xffd23a], hemi: [0xffd9c0, 0x7a2a1a, 1.4], sun: [0xff9a60, 1.3], scen: 'lava', scale: 0.74,
+    pts: [[0, -190], [110, -220], [230, -150], [260, -30], [170, 40], [250, 140], [160, 230], [30, 170], [-50, 240], [-180, 210], [-250, 100], [-170, 20], [-260, -80], [-140, -140]] }
 ];
 
 function kt_rand(a, b) { return a + Math.random() * (b - a); }
@@ -247,6 +259,10 @@ function createTrack(scene, themeIdx) {
     function add(geo, x, y, z, hex) { geo.translate(x, y, z); parts.push({ geo: geo, hex: hex }); }
     if (kind === 'trees') { add(new THREE.CylinderGeometry(0.5, 0.7, 3, 6), 0, 1.5, 0, 0x8a5a3a); add(new THREE.ConeGeometry(3.2, 5, 7), 0, 5, 0, 0x3fbf5a); add(new THREE.ConeGeometry(2.4, 4, 7), 0, 7.6, 0, 0x5fdc72); }
     else if (kind === 'pylons') { add(new THREE.BoxGeometry(2, 14, 2), 0, 7, 0, 0x2a3a8a); add(new THREE.BoxGeometry(2.4, 1, 2.4), 0, 14.2, 0, 0x19e0ff); add(new THREE.BoxGeometry(2.4, 1, 2.4), 0, 9, 0, 0xff4fd8); }
+    else if (kind === 'snow') { add(new THREE.CylinderGeometry(0.5, 0.7, 2.5, 6), 0, 1.25, 0, 0x6a4a3a); add(new THREE.ConeGeometry(3.2, 5, 7), 0, 4.5, 0, 0x2f8f6a); add(new THREE.ConeGeometry(2.4, 3.6, 7), 0, 7.4, 0, 0xf4fbff); add(new THREE.OctahedronGeometry(1.6, 0), 6, 1.6, 2, 0x9fe0ff); }
+    else if (kind === 'palms') { add(new THREE.CylinderGeometry(0.35, 0.55, 8, 6), 0, 4, 0, 0xa8743f); add(new THREE.ConeGeometry(3.8, 1.4, 6), 0, 8.4, 0, 0x2fcf5a); add(new THREE.ConeGeometry(2.4, 1.2, 6), 0, 9.3, 0, 0x57e676); add(new THREE.SphereGeometry(0.45, 6, 5), 0.6, 7.6, 0.3, 0x7a4a22); add(new THREE.BoxGeometry(2.2, 1.6, 2.2), 7, 0.8, 3, 0xff8a5a); }
+    else if (kind === 'crystals') { add(new THREE.OctahedronGeometry(3, 0).scale(0.8, 2.4, 0.8), 0, 7, 0, 0xb14cff); add(new THREE.OctahedronGeometry(1.8, 0).scale(0.8, 2, 0.8), 3.6, 4.5, 1, 0x4de8ff); add(new THREE.OctahedronGeometry(1.2, 0), -3.5, 12, 0, 0xff4fd8); }
+    else if (kind === 'lava') { add(new THREE.ConeGeometry(5, 14, 6), 0, 7, 0, 0x2b1a1c); add(new THREE.ConeGeometry(2.2, 3.5, 6), 0, 14.6, 0, 0xff6a1f); add(new THREE.BoxGeometry(1.4, 3, 1.4), 6, 1.5, 2, 0xff9a2f); add(new THREE.BoxGeometry(2, 1, 2), -5, 0.5, 2, 0xffc23a); }
     else { add(new THREE.ConeGeometry(4, 13, 5), 0, 6.5, 0, 0xb5603a); add(new THREE.ConeGeometry(2.5, 8, 5), 3.5, 4, 1, 0xd2784a); add(new THREE.BoxGeometry(1, 4, 1), -5, 2, 2, 0x4f9a52); add(new THREE.BoxGeometry(3, 0.9, 0.9), -5, 2.6, 2, 0x4f9a52); }
     const pos = [], col = [], idx = [], c = new THREE.Color();
     let v = 0;
@@ -355,10 +371,10 @@ function createTrack(scene, themeIdx) {
 // Spark Kart - KART & DRIVER department. Procedural cute karts with a round-faced driver.
 
 const KK_DRIVERS = [
-  { id: 'pico', name: 'بيكو', desc: 'ثعلب سريع الانطلاق', fur: 0xffa24d, kart: 0xff5a2a, accent: 0xffe14a, ears: 'point', cost: 0, top: 1.0, accel: 1.08, grip: 1.0 },
-  { id: 'mimi', name: 'ميمي', desc: 'أرنبة ثابتة في المنعطفات', fur: 0xffb3d9, kart: 0xff4fa8, accent: 0xffffff, ears: 'long', cost: 120, top: 0.98, accel: 1.0, grip: 1.18 },
-  { id: 'bubo', name: 'بوبو', desc: 'دب قوي بسرعة قصوى أعلى', fur: 0x9ec9ff, kart: 0x2f7bff, accent: 0xffffff, ears: 'round', cost: 260, top: 1.07, accel: 0.94, grip: 0.95 },
-  { id: 'zig', name: 'زيج', desc: 'ضفدع درفت سريع الشحن', fur: 0xa6f06a, kart: 0x1fbf6a, accent: 0xffe14a, ears: 'none', cost: 420, top: 1.0, accel: 1.0, grip: 1.05, drift: 1.4 }
+  { id: 'pico', name: 'بيكو', desc: 'ثعلب سريع الانطلاق', fur: 0xffa24d, kart: 0xff5a2a, accent: 0xffe14a, ears: 'point', look: 'fox', cost: 0, top: 1.0, accel: 1.08, grip: 1.0 },
+  { id: 'mimi', name: 'ميمي', desc: 'أرنبة ثابتة في المنعطفات', fur: 0xffb3d9, kart: 0xff4fa8, accent: 0xffffff, ears: 'long', look: 'bunny', cost: 120, top: 0.98, accel: 1.0, grip: 1.18 },
+  { id: 'bubo', name: 'بوبو', desc: 'دب قوي بسرعة قصوى أعلى', fur: 0x9ec9ff, kart: 0x2f7bff, accent: 0xffffff, ears: 'round', look: 'bear', cost: 260, top: 1.07, accel: 0.94, grip: 0.95 },
+  { id: 'zig', name: 'زيج', desc: 'ضفدع درفت سريع الشحن', fur: 0xa6f06a, kart: 0x1fbf6a, accent: 0xffe14a, ears: 'none', look: 'frog', cost: 420, top: 1.0, accel: 1.0, grip: 1.05, drift: 1.4 }
 ];
 
 function createKartModel(d) {
@@ -387,11 +403,12 @@ function createKartModel(d) {
   // driver
   const dr = new THREE.Group(); dr.position.set(0, 1.15, -0.2); body.add(dr);
   const furM = lam(d.fur);
-  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), furM); torso.scale.set(1, 0.9, 0.9); torso.position.y = 0.2; dr.add(torso);
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), furM); torso.scale.set(d.look === 'bear' ? 1.3 : 1, 0.9, d.look === 'bear' ? 1.1 : 0.9); torso.position.y = 0.2; dr.add(torso);
   const head = new THREE.Group(); head.position.set(0, 1.05, 0.05); dr.add(head);
   const skull = new THREE.Mesh(new THREE.SphereGeometry(0.78, 16, 12), furM); skull.scale.set(1.05, 0.95, 0.95); head.add(skull);
   const eyeM = new THREE.MeshBasicMaterial({ color: 0x14213d }), whiteM = new THREE.MeshBasicMaterial({ color: 0xffffff });
   [-1, 1].forEach(function (s) {
+    if (d.look === 'frog') { const ch2 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff8fab })); ch2.scale.set(1, 0.7, 0.4); ch2.position.set(0.55 * s, -0.12, 0.6); head.add(ch2); return; }
     const e = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), eyeM); e.scale.set(0.9, 1.3, 0.6); e.position.set(0.3 * s, 0.1, 0.68); head.add(e);
     const h = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), whiteM); h.position.set(0.3 * s + 0.04, 0.2, 0.78); head.add(h);
     const ch = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff8fab })); ch.scale.set(1, 0.7, 0.4); ch.position.set(0.52 * s, -0.12, 0.6); head.add(ch);
@@ -414,6 +431,47 @@ function createKartModel(d) {
       const p = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), eyeM); p.position.set(0.42 * s, 0.76, 0.5); head.add(p);
     }
   });
+  // ---- character details & accessories ----
+  const cream = lam(0xfff1d6), whiteL = lam(0xffffff), accL = lam(d.accent);
+  let tailNode = null, scarf = null;
+  function S(geo, mat, x, y, z, par) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (par || head).add(m); return m; }
+  if (d.look === 'fox') {
+    [-1, 1].forEach(function (sg) {   // white cheek tufts
+      const c = S(new THREE.ConeGeometry(0.2, 0.5, 6), whiteL, 0.78 * sg, -0.12, 0.35); c.rotation.z = -sg * 1.35;
+    });
+    S(new THREE.TorusGeometry(0.62, 0.07, 6, 18), lam(0x333344), 0, 0.5, 0.15).rotation.x = 1.2;   // goggles strap
+    [-1, 1].forEach(function (sg) { const g1 = S(new THREE.CylinderGeometry(0.2, 0.2, 0.12, 12).rotateX(Math.PI / 2), lam(0x4de8ff), 0.28 * sg, 0.55, 0.62); g1.rotation.x = -0.35; });
+    tailNode = new THREE.Group(); tailNode.position.set(0, 0.7, -0.7); dr.add(tailNode);
+    S(new THREE.CapsuleGeometry(0.28, 0.9, 4, 8), furM, 0, 0.5, -0.4, tailNode).rotation.x = -0.6;
+    S(new THREE.SphereGeometry(0.3, 8, 6), whiteL, 0, 1.05, -0.95, tailNode);
+  } else if (d.look === 'bunny') {
+    S(new THREE.BoxGeometry(0.1, 0.16, 0.05), whiteL, -0.05, -0.27, 0.74); S(new THREE.BoxGeometry(0.1, 0.16, 0.05), whiteL, 0.06, -0.27, 0.74);
+    const bw = new THREE.Group(); bw.position.set(0.55, 1.0, 0.1); head.add(bw);   // bow
+    [-1, 1].forEach(function (sg) { const w = S(new THREE.ConeGeometry(0.2, 0.4, 4), lam(0xff3d8a), 0.2 * sg, 0, 0, bw); w.rotation.z = sg * Math.PI / 2; });
+    S(new THREE.SphereGeometry(0.1, 8, 6), lam(0xffe14a), 0, 0, 0, bw);
+    S(new THREE.SphereGeometry(0.3, 8, 6), whiteL, 0, 0.55, -0.85, dr);   // pom-pom tail
+    scarf = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 1.5), lam(0xffe14a)); scarf.position.set(0, 0.55, -1.0); dr.add(scarf);
+    S(new THREE.TorusGeometry(0.52, 0.12, 6, 14), lam(0xffe14a), 0, 0.6, 0.0, dr).rotation.x = Math.PI / 2;
+  } else if (d.look === 'bear') {
+    S(new THREE.SphereGeometry(0.36, 10, 8), cream, 0, -0.18, 0.55).scale.set(1.15, 0.85, 0.8);   // muzzle
+    nose.scale.setScalar(1.8); nose.position.set(0, -0.02, 0.9);
+    smile.position.set(0, -0.2, 0.88);
+    [-1, 1].forEach(function (sg) {   // headphones
+      S(new THREE.CylinderGeometry(0.28, 0.28, 0.18, 12).rotateZ(Math.PI / 2), lam(0xff4d6d), 0.85 * sg, 0.15, 0);
+    });
+    S(new THREE.TorusGeometry(0.85, 0.07, 6, 18, Math.PI), lam(0x333344), 0, 0.15, 0).rotation.z = 0;
+    S(new THREE.SphereGeometry(0.1, 6, 6), accL, 0, 0.1, 0.0, dr).visible = false;
+    const star = S(new THREE.OctahedronGeometry(0.22, 0), accL, 0, 0.25, 0.62, dr); star.scale.set(1, 1, 0.3);   // chest badge
+  } else if (d.look === 'frog') {
+    [-1, 1].forEach(function (sg) {   // bulging eyes on top
+      S(new THREE.SphereGeometry(0.3, 10, 8), furM, 0.42 * sg, 0.62, 0.3);
+      S(new THREE.SphereGeometry(0.22, 10, 8), whiteL, 0.42 * sg, 0.68, 0.45);
+      S(new THREE.SphereGeometry(0.11, 8, 6), eyeM, 0.42 * sg, 0.68, 0.64);
+    });
+    smile.scale.set(2, 1.2, 1); smile.position.set(0, -0.22, 0.72);
+    for (let k = -1; k <= 1; k++) S(new THREE.ConeGeometry(0.1, 0.3, 4), accL, 0, 0.82, -0.25 + k * 0.0).position.set(0, 0.9 + (k === 0 ? 0.08 : 0), -0.2 + k * 0.28);
+    for (let k = 0; k < 4; k++) S(new THREE.SphereGeometry(0.1, 6, 5), lam(0x0f8a4a), (k % 2 ? 0.28 : -0.28), 0.5 + (k >> 1) * 0.25, -0.55, dr);
+  }
   // helmet stripe
   const band = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.07, 6, 18), lam(d.accent)); band.rotation.x = Math.PI / 2; band.position.y = 0.4; head.add(band);
 
@@ -445,6 +503,8 @@ function createKartModel(d) {
     body.rotation.z = -st.steer * 0.07 * Math.min(1, st.speed / 25);
     body.rotation.y = st.drift > 0 ? -st.steer * 0.25 : 0;
     body.position.y = Math.sin(t * 22) * 0.02 * Math.min(1, st.speed / 20);
+    if (tailNode) tailNode.rotation.y = Math.sin(t * 9) * 0.25 + st.steer * 0.4;
+    if (scarf) { scarf.rotation.y = Math.sin(t * 12) * 0.3 * Math.min(1, st.speed / 20); scarf.rotation.x = -Math.min(0.5, st.speed / 80); }
     head.rotation.z = -st.steer * 0.12; head.rotation.y = st.steer * 0.25;
     g.rotation.y = st.h + (st.spin || 0);
     flames.forEach(function (f) { f.visible = st.boost; if (st.boost) f.scale.set(1, 1, 0.8 + Math.random() * 0.6); });
@@ -552,20 +612,35 @@ function kg_clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function kg_hex(n) { return '#' + ('000000' + n.toString(16)).slice(-6); }
 
 function kg_driverSvg(d) {
-  const f = kg_hex(d.fur), k = kg_hex(d.kart), a = kg_hex(d.accent);
-  let ears = '';
-  if (d.ears === 'point') ears = '<path d="M28 34 L22 6 L44 26Z" fill="' + f + '"/><path d="M72 34 L78 6 L56 26Z" fill="' + f + '"/><path d="M25 14 L22 6 L30 14Z" fill="' + a + '"/><path d="M75 14 L78 6 L70 14Z" fill="' + a + '"/>';
-  else if (d.ears === 'long') ears = '<rect x="26" y="0" width="14" height="36" rx="7" fill="' + f + '"/><rect x="60" y="0" width="14" height="36" rx="7" fill="' + f + '"/><rect x="30" y="6" width="6" height="24" rx="3" fill="#ff8fab"/><rect x="64" y="6" width="6" height="24" rx="3" fill="#ff8fab"/>';
-  else if (d.ears === 'round') ears = '<circle cx="26" cy="22" r="11" fill="' + f + '"/><circle cx="74" cy="22" r="11" fill="' + f + '"/><circle cx="26" cy="22" r="5" fill="' + a + '"/><circle cx="74" cy="22" r="5" fill="' + a + '"/>';
-  else ears = '<circle cx="33" cy="24" r="10" fill="' + f + '"/><circle cx="67" cy="24" r="10" fill="' + f + '"/><circle cx="33" cy="24" r="4.5" fill="#14213d"/><circle cx="67" cy="24" r="4.5" fill="#14213d"/>';
-  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect x="8" y="68" width="84" height="22" rx="8" fill="' + k + '"/><rect x="8" y="80" width="84" height="5" fill="' + a + '"/>' +
-    '<circle cx="24" cy="90" r="9" fill="#22222c"/><circle cx="76" cy="90" r="9" fill="#22222c"/><circle cx="24" cy="90" r="4" fill="' + a + '"/><circle cx="76" cy="90" r="4" fill="' + a + '"/>' +
-    ears + '<ellipse cx="50" cy="50" rx="27" ry="24" fill="' + f + '"/>' +
-    '<ellipse cx="40" cy="48" rx="4.5" ry="6.5" fill="#14213d"/><ellipse cx="60" cy="48" rx="4.5" ry="6.5" fill="#14213d"/>' +
-    '<circle cx="41.5" cy="45.5" r="1.8" fill="#fff"/><circle cx="61.5" cy="45.5" r="1.8" fill="#fff"/>' +
-    '<circle cx="30" cy="57" r="4.5" fill="#ff8fab" opacity=".8"/><circle cx="70" cy="57" r="4.5" fill="#ff8fab" opacity=".8"/>' +
-    '<ellipse cx="50" cy="55" rx="2.6" ry="2" fill="#14213d"/><path d="M44 60 Q50 66 56 60" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const f = kg_hex(d.fur), k = kg_hex(d.kart), a = kg_hex(d.accent), N = '#14213d';
+  let back = '', ears = '', face = '', extra = '';
+  const eyes = '<ellipse cx="40" cy="50" rx="4.5" ry="6.5" fill="' + N + '"/><ellipse cx="60" cy="50" rx="4.5" ry="6.5" fill="' + N + '"/><circle cx="41.5" cy="47.5" r="1.8" fill="#fff"/><circle cx="61.5" cy="47.5" r="1.8" fill="#fff"/>';
+  const cheeks = '<circle cx="29" cy="59" r="4.5" fill="#ff8fab" opacity=".8"/><circle cx="71" cy="59" r="4.5" fill="#ff8fab" opacity=".8"/>';
+  const nose = '<ellipse cx="50" cy="56" rx="2.6" ry="2" fill="' + N + '"/>';
+  const smile = '<path d="M44 61 Q50 67 56 61" stroke="' + N + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  if (d.look === 'fox') {
+    back = '<path d="M72 74 Q96 56 90 34 Q82 50 70 62Z" fill="' + f + '"/><path d="M90 34 Q92 40 88 46 Q84 42 86 36Z" fill="#fff"/>';
+    ears = '<path d="M28 40 L20 6 L46 28Z" fill="' + f + '"/><path d="M72 40 L80 6 L54 28Z" fill="' + f + '"/><path d="M23 14 L20 6 L28 12Z" fill="' + a + '"/><path d="M77 14 L80 6 L72 12Z" fill="' + a + '"/>';
+    face = '<ellipse cx="50" cy="52" rx="28" ry="24" fill="' + f + '"/><path d="M22 56 L10 60 L24 66Z" fill="#fff"/><path d="M78 56 L90 60 L76 66Z" fill="#fff"/><ellipse cx="50" cy="60" rx="14" ry="10" fill="#fff" opacity=".9"/>' + eyes + cheeks + nose + smile;
+    extra = '<rect x="30" y="30" width="40" height="5" rx="2" fill="#333344"/><circle cx="40" cy="32" r="6" fill="#4de8ff"/><circle cx="60" cy="32" r="6" fill="#4de8ff"/>';
+  } else if (d.look === 'bunny') {
+    ears = '<rect x="26" y="-4" width="14" height="42" rx="7" fill="' + f + '"/><rect x="60" y="-4" width="14" height="42" rx="7" fill="' + f + '"/><rect x="30" y="4" width="6" height="28" rx="3" fill="#ff8fab"/><rect x="64" y="4" width="6" height="28" rx="3" fill="#ff8fab"/>';
+    back = '<circle cx="86" cy="70" r="7" fill="#fff"/>';
+    face = '<ellipse cx="50" cy="52" rx="26" ry="24" fill="' + f + '"/>' + eyes + cheeks + nose + smile + '<rect x="46.5" y="63" width="3.4" height="6" rx="1" fill="#fff" stroke="' + N + '" stroke-width=".5"/><rect x="50.3" y="63" width="3.4" height="6" rx="1" fill="#fff" stroke="' + N + '" stroke-width=".5"/>';
+    extra = '<path d="M66 28 L78 22 L78 38Z" fill="#ff3d8a"/><path d="M66 28 L54 22 L54 38Z" fill="#ff3d8a"/><circle cx="66" cy="28" r="3.5" fill="#ffe14a"/><rect x="34" y="70" width="32" height="6" rx="3" fill="#ffe14a"/>';
+  } else if (d.look === 'bear') {
+    ears = '<circle cx="24" cy="26" r="12" fill="' + f + '"/><circle cx="76" cy="26" r="12" fill="' + f + '"/><circle cx="24" cy="26" r="5.5" fill="' + a + '"/><circle cx="76" cy="26" r="5.5" fill="' + a + '"/>';
+    face = '<ellipse cx="50" cy="52" rx="30" ry="26" fill="' + f + '"/><ellipse cx="50" cy="62" rx="14" ry="10" fill="#fff1d6"/>' + eyes + cheeks + '<ellipse cx="50" cy="57" rx="4.5" ry="3.2" fill="' + N + '"/>' + '<path d="M44 64 Q50 70 56 64" stroke="' + N + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    extra = '<path d="M16 50 Q50 -2 84 50" stroke="#333344" stroke-width="4.5" fill="none"/><rect x="9" y="42" width="11" height="18" rx="5" fill="#ff4d6d"/><rect x="80" y="42" width="11" height="18" rx="5" fill="#ff4d6d"/>';
+  } else {
+    face = '<ellipse cx="50" cy="54" rx="30" ry="22" fill="' + f + '"/><circle cx="34" cy="30" r="13" fill="' + f + '"/><circle cx="66" cy="30" r="13" fill="' + f + '"/><circle cx="34" cy="30" r="9" fill="#fff"/><circle cx="66" cy="30" r="9" fill="#fff"/><circle cx="35" cy="31" r="4.5" fill="' + N + '"/><circle cx="67" cy="31" r="4.5" fill="' + N + '"/><circle cx="36.5" cy="29" r="1.5" fill="#fff"/><circle cx="68.5" cy="29" r="1.5" fill="#fff"/>' +
+      '<circle cx="26" cy="60" r="4.5" fill="#ff8fab" opacity=".8"/><circle cx="74" cy="60" r="4.5" fill="#ff8fab" opacity=".8"/><circle cx="46" cy="52" r="1.3" fill="' + N + '"/><circle cx="54" cy="52" r="1.3" fill="' + N + '"/><path d="M30 62 Q50 76 70 62" stroke="' + N + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    extra = '<path d="M42 20 L45 8 L48 18 L50 6 L52 18 L55 8 L58 20Z" fill="' + a + '"/><circle cx="40" cy="70" r="3" fill="#0f8a4a"/><circle cx="60" cy="72" r="3" fill="#0f8a4a"/>';
+  }
+  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" overflow="visible">' +
+    '<rect x="8" y="72" width="84" height="20" rx="8" fill="' + k + '"/><rect x="8" y="83" width="84" height="4" fill="' + a + '"/>' +
+    '<circle cx="24" cy="92" r="8" fill="#22222c"/><circle cx="76" cy="92" r="8" fill="#22222c"/><circle cx="24" cy="92" r="3.5" fill="' + a + '"/><circle cx="76" cy="92" r="3.5" fill="' + a + '"/>' +
+    back + ears + face + extra + '</svg>';
 }
 
 function kg_main() {
@@ -573,7 +648,7 @@ function kg_main() {
   const REWARD = [40, 25, 15, 5];
   const PLACE = ['\u{1F947} المركز الأول', '\u{1F948} المركز الثاني', '\u{1F949} المركز الثالث', 'المركز الرابع'];
   const ITEM_ICON = { turbo: '\u{1F680}', slime: '\u{1F7E2}', shield: '\u{1F6E1}️' };
-  const K_COINS = 'sparkkart_coins', K_OWNED = 'sparkkart_owned', K_DRV = 'sparkkart_driver', K_TRK = 'sparkkart_tracks', K_MUTE = 'sparkkart_mute';
+  const K_COINS = 'sparkkart_coins', K_OWNED = 'sparkkart_owned', K_DRV = 'sparkkart_driver', K_TOWN = 'sparkkart_trkown', K_MUTE = 'sparkkart_mute';
 
   let renderer, scene, camera, hemi, sun, audio;
   let maxPr = 1.5, pr = 1.5;
@@ -602,7 +677,13 @@ function kg_main() {
   let owned; try { owned = JSON.parse(kg_load(K_OWNED, '["pico"]')); } catch (e) { owned = ['pico']; }
   if (!Array.isArray(owned) || owned.indexOf('pico') < 0) owned = ['pico'];
   let drvId = kg_load(K_DRV, 'pico'); if (owned.indexOf(drvId) < 0) drvId = 'pico';
-  let tracksOpen = Math.max(1, Math.min(3, parseInt(kg_load(K_TRK, '1'), 10) || 1));
+  let tOwn; try { tOwn = JSON.parse(kg_load(K_TOWN, '[]')); } catch (e) { tOwn = []; }
+  if (!Array.isArray(tOwn)) tOwn = [];
+  // TEST ONLY: open the game with ?premium to preview premium tracks before Google Play billing exists
+  const TEST_PREMIUM = /[?&#]premium/.test(window.location.href);
+  function trackOpen(i) { const t = KT_THEMES[i]; return t.access === 'free' || tOwn.indexOf(t.id) >= 0 || (t.access === 'premium' && TEST_PREMIUM); }
+  // hook for Google Play Billing later: must resolve true when the purchase succeeded
+  function buyPremium(t) { toast('\u{1F48E} حلبة مميزة: تتفعل بالشراء بعد نشر اللعبة على جوجل بلاي'); }
   let trackIdx = 0, muted = kg_load(K_MUTE, '0') === '1';
   audio.setMuted(muted);
   function drvById(id) { for (let i = 0; i < KK_DRIVERS.length; i++) if (KK_DRIVERS[i].id === id) return KK_DRIVERS[i]; return KK_DRIVERS[0]; }
@@ -850,7 +931,6 @@ function kg_main() {
     const place = player.rank, reward = raceCoins + REWARD[place];
     coins += reward; kg_save(K_COINS, coins);
     let msg = '';
-    if (place <= 1 && trackIdx === tracksOpen - 1 && tracksOpen < 3) { tracksOpen++; kg_save(K_TRK, tracksOpen); msg = '\u{1F513} فتحت حلبة جديدة!'; }
     if (place === 0) audio.win(); else audio.lose();
     kg_$('ovPlace').textContent = PLACE[place];
     kg_$('ovCoins').textContent = '\u{1FA99} +' + reward + '  (جمعت ' + raceCoins + ' + مكافأة ' + REWARD[place] + ')';
@@ -868,11 +948,17 @@ function kg_main() {
     elTracks.textContent = '';
     KT_THEMES.forEach(function (t, i) {
       const b = document.createElement('button'); b.type = 'button';
-      const open = i < tracksOpen;
+      const open = trackOpen(i);
       b.className = 'chip' + (i === trackIdx ? ' sel' : '') + (open ? '' : ' lock');
-      b.textContent = (open ? '' : '\u{1F512} ') + t.name;
+      const tag = open ? '' : t.access === 'coins' ? '  \u{1FA99}' + t.cost : '  \u{1F48E}';
+      b.textContent = (open ? '' : '\u{1F512} ') + t.name + tag;
       b.onclick = function () {
-        if (!open) { toast('تُفتح بالفوز بالمركز الأول أو الثاني في الحلبة السابقة'); return; }
+        if (!open) {
+          if (t.access === 'premium') { buyPremium(t); return; }
+          if (coins < t.cost) { toast('محتاج ' + t.cost + ' عملة لفتح هذه الحلبة (عندك ' + coins + ')'); return; }
+          coins -= t.cost; kg_save(K_COINS, coins); tOwn.push(t.id); kg_save(K_TOWN, JSON.stringify(tOwn));
+          toast('فتحت ' + t.name + '!'); refreshStart();
+        }
         if (i !== trackIdx) { buildTrack(i); buildRacers(); player = racers[0]; placeRacers(); updateRanks(); }
         renderTracks();
       };
