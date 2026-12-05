@@ -32,7 +32,7 @@ h1{margin:0;font-size:50px;letter-spacing:3px;font-style:italic;font-weight:900;
 #lap{position:absolute;top:calc(max(env(safe-area-inset-top),10px) + 56px);left:14px;font-size:22px;font-weight:800;direction:ltr;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 #coinsHud{position:absolute;top:calc(max(env(safe-area-inset-top),10px) + 88px);left:14px;font-size:20px;font-weight:800;direction:ltr;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 #mini{position:absolute;top:max(env(safe-area-inset-top),8px);right:8px;width:120px;height:120px;opacity:.9}
-#spd{position:absolute;top:calc(max(env(safe-area-inset-top),8px) + 120px);right:14px;font-size:14px;font-weight:800;opacity:.85}
+#spd{position:absolute;top:calc(max(env(safe-area-inset-top),8px) + 122px);right:14px;font-size:14px;font-weight:800;opacity:.85}
 #itemBtn{position:absolute;top:max(env(safe-area-inset-top),10px);left:50%;transform:translateX(-50%);width:78px;height:78px;border-radius:10px;background:rgba(0,0,0,.55);border:3px solid rgba(255,255,255,.4);font-size:42px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
 #itemBtn.has{border-color:#ffe14a;box-shadow:0 0 18px #ffe14a;animation:pulse .8s infinite alternate}
 @keyframes pulse{to{transform:translateX(-50%) scale(1.08)}}
@@ -50,6 +50,9 @@ h1{margin:0;font-size:50px;letter-spacing:3px;font-style:italic;font-weight:900;
 .nm{font-size:20px;font-weight:900}.ds{font-size:13px;opacity:.85;min-height:34px}
 .card .btn{font-size:15px;padding:8px 14px;box-shadow:0 3px 0 #8a1c10}
 #ovPlace{font-size:40px;font-weight:900;font-style:italic;text-shadow:0 3px 0 #c8281a}
+#pauseBtn{position:absolute;top:calc(max(env(safe-area-inset-top),8px) + 146px);right:14px;width:46px;height:46px;border-radius:8px;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:18px;pointer-events:auto;letter-spacing:-2px}
+#pause,#settings{z-index:30;background-color:rgba(6,8,20,.82)}
+#setBox{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px}.srow{display:flex;flex-direction:column;gap:6px;align-items:center}.slbl{font-weight:900;font-size:18px}
 #ovList{width:100%;max-width:300px;display:flex;flex-direction:column;gap:4px}.li{background:rgba(0,0,0,.5);border-right:4px solid #fff;padding:5px 10px;text-align:right;font-weight:800}.li.me{background:rgba(255,80,40,.35)}
 #board{position:absolute;top:calc(max(env(safe-area-inset-top),10px) + 122px);left:14px;display:flex;flex-direction:column;gap:3px;direction:ltr;min-width:96px}.bl{background:rgba(0,0,0,.5);border-left:4px solid #fff;padding:2px 8px;font-size:13px;font-weight:800;text-align:left}.bl.me{background:rgba(255,80,40,.5)}
 #itemLv{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(env(safe-area-inset-top),10px) + 80px);color:#ffd23a;font-size:16px;text-shadow:0 1px 4px #000;white-space:pre}
@@ -63,9 +66,11 @@ h1{margin:0;font-size:50px;letter-spacing:3px;font-style:italic;font-weight:900;
 <div id="fatal"></div>
 <div id="stage"></div>
 <div id="fx"></div>
-<div id="hud" class="hide"><div id="pos">1/4</div><div id="lap"></div><div id="coinsHud"></div><canvas id="mini" width="120" height="120"></canvas><div id="spd"></div><div id="itemBtn"></div><div id="itemLv"></div><div id="board"></div></div>
+<div id="hud" class="hide"><div id="pos">1/4</div><div id="lap"></div><div id="coinsHud"></div><canvas id="mini" width="120" height="120"></canvas><div id="spd"></div><div id="pauseBtn">&#10074;&#10074;</div><div id="itemBtn"></div><div id="itemLv"></div><div id="board"></div></div>
 <div id="ctl" class="hide"><div class="cb" id="btnL">&#9664;</div><div class="cb" id="btnR">&#9654;</div><div class="cb" id="btnD">درفت</div></div>
 <div id="count" class="hide"></div>
+<div id="pause" class="scr hide"><h1 style="font-size:36px">متوقف مؤقتاً</h1><button id="resumeBtn" class="btn" type="button">استمرار</button><button id="restartBtn" class="btn alt" type="button">إعادة السباق</button><button id="setPauseBtn" class="btn alt" type="button">الإعدادات</button><button id="quitBtn" class="btn alt" type="button">القائمة الرئيسية</button></div>
+<div id="settings" class="scr hide"><h1 style="font-size:34px">الإعدادات</h1><div id="setBox"></div><button id="setBack" class="btn" type="button">رجوع</button></div>
 <div id="toast" class="hide"></div>
 <div id="start" class="scr">
   <button id="muteBtn" type="button">&#128266;</button>
@@ -76,6 +81,7 @@ h1{margin:0;font-size:50px;letter-spacing:3px;font-style:italic;font-weight:900;
   <div class="row" id="diffRow"></div>
   <button id="playBtn" class="btn" type="button">ابدأ السباق</button>
   <button id="garBtn" class="btn alt" type="button">السائقون والعربيات</button>
+  <button id="setBtn" class="btn alt" type="button">⚙️ الإعدادات</button>
   <div id="drvLbl" class="sub"></div>
   <div class="sub" style="font-size:14px;max-width:320px;line-height:1.7">اضغط ◀ ▶ للتوجيه • اضغط درفت مع التوجيه في المنعطف واترك الزر للحصول على تيربو • التقط الصناديق الخشبية للأسلحة، والكرات الزرقاء ⭐ تقوّي أسلحتك، واضغط الأيقونة العلوية للاستخدام</div>
 </div>
@@ -256,16 +262,31 @@ function createTrack(scene, themeIdx) {
     bar.rotation.y = Math.atan2(T.lx[0], T.lz[0]) + Math.PI / 2;
   })();
 
-  // ground
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshLambertMaterial({ color: th.ground }));
+  // ---- ground with speckle texture ----
+  function groundTex() {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    const x = cv.getContext('2d'), base = new THREE.Color(th.ground);
+    x.fillStyle = '#' + base.getHexString(); x.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 260; i++) {
+      const k = Math.random() < 0.5 ? 1.18 : 0.82, c = base.clone().multiplyScalar(k);
+      x.fillStyle = '#' + c.getHexString(); x.globalAlpha = 0.5;
+      const w = 1 + Math.random() * 5; x.fillRect(Math.random() * 128, Math.random() * 128, w, w * (0.5 + Math.random()));
+    }
+    x.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(160, 160);
+    return t;
+  }
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshLambertMaterial({ map: groundTex() }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; group.add(ground);
 
-  // scenery: instanced props placed away from the road
   function farFromTrack(x, z, minD) {
     const m2 = minD * minD;
     for (let i = 0; i < M; i += 2) { const dx = x - T.px[i], dz = z - T.pz[i]; if (dx * dx + dz * dz < m2) return false; }
     return true;
   }
+  th.leaf = th.id === 'beach' ? 0x2fbf6a : th.id === 'snow' ? 0x3a8a6a : 0x2f8f3a;
+  th.rock = th.id === 'volcano' ? 0x2a1a1a : th.id === 'space' ? 0x4a3a7a : 0x8a5a3a;
   function propGeo(kind) {
     const parts = [];
     function add(geo, x, y, z, hex) { geo.translate(x, y, z); parts.push({ geo: geo, hex: hex }); }
@@ -275,6 +296,11 @@ function createTrack(scene, themeIdx) {
     else if (kind === 'palms') { add(new THREE.CylinderGeometry(0.35, 0.55, 8, 6), 0, 4, 0, 0xa8743f); add(new THREE.ConeGeometry(3.8, 1.4, 6), 0, 8.4, 0, 0x2fcf5a); add(new THREE.ConeGeometry(2.4, 1.2, 6), 0, 9.3, 0, 0x57e676); add(new THREE.SphereGeometry(0.45, 6, 5), 0.6, 7.6, 0.3, 0x7a4a22); add(new THREE.BoxGeometry(2.2, 1.6, 2.2), 7, 0.8, 3, 0xff8a5a); }
     else if (kind === 'crystals') { add(new THREE.OctahedronGeometry(3, 0).scale(0.8, 2.4, 0.8), 0, 7, 0, 0xb14cff); add(new THREE.OctahedronGeometry(1.8, 0).scale(0.8, 2, 0.8), 3.6, 4.5, 1, 0x4de8ff); add(new THREE.OctahedronGeometry(1.2, 0), -3.5, 12, 0, 0xff4fd8); }
     else if (kind === 'lava') { add(new THREE.ConeGeometry(5, 14, 6), 0, 7, 0, 0x2b1a1c); add(new THREE.ConeGeometry(2.2, 3.5, 6), 0, 14.6, 0, 0xff6a1f); add(new THREE.BoxGeometry(1.4, 3, 1.4), 6, 1.5, 2, 0xff9a2f); add(new THREE.BoxGeometry(2, 1, 2), -5, 0.5, 2, 0xffc23a); }
+    else if (kind === 'bush') { add(new THREE.SphereGeometry(1.5, 7, 5), 0, 1.0, 0, th.leaf); add(new THREE.SphereGeometry(1.1, 7, 5), 1.3, 0.8, 0.4, th.leaf + 0x101010); add(new THREE.SphereGeometry(0.9, 7, 5), -1.1, 0.7, -0.5, th.leaf); }
+    else if (kind === 'rockS') { add(new THREE.OctahedronGeometry(1.6, 0).scale(1.2, 0.8, 1), 0, 0.8, 0, th.rock); add(new THREE.OctahedronGeometry(0.9, 0), 1.7, 0.5, 0.8, th.rock + 0x101010); }
+    else if (kind === 'mound') { add(new THREE.SphereGeometry(2.4, 8, 5).scale(1, 0.55, 1), 0, 0, 0, 0xf6fbff); add(new THREE.SphereGeometry(1.4, 7, 5).scale(1, 0.6, 1), 2.2, 0, 0.6, 0xe4f0fb); }
+    else if (kind === 'crystalS') { add(new THREE.OctahedronGeometry(1.2, 0).scale(0.7, 2, 0.7), 0, 1.8, 0, 0x7a4cff); add(new THREE.OctahedronGeometry(0.8, 0).scale(0.7, 1.8, 0.7), 1.2, 1.2, 0.3, 0x4de8ff); }
+    else if (kind === 'pylonS') { add(new THREE.BoxGeometry(1.4, 5, 1.4), 0, 2.5, 0, 0x232d6a); add(new THREE.BoxGeometry(1.7, 0.5, 1.7), 0, 4.8, 0, 0x19e0ff); }
     else { add(new THREE.ConeGeometry(4, 13, 5), 0, 6.5, 0, 0xb5603a); add(new THREE.ConeGeometry(2.5, 8, 5), 3.5, 4, 1, 0xd2784a); add(new THREE.BoxGeometry(1, 4, 1), -5, 2, 2, 0x4f9a52); add(new THREE.BoxGeometry(3, 0.9, 0.9), -5, 2.6, 2, 0x4f9a52); }
     const pos = [], col = [], idx = [], c = new THREE.Color();
     let v = 0;
@@ -291,22 +317,156 @@ function createTrack(scene, themeIdx) {
     g.setIndex(idx); g.computeVertexNormals();
     return g;
   }
-  (function () {
-    const N = 170;
-    const mesh = new THREE.InstancedMesh(propGeo(th.scen), new THREE.MeshLambertMaterial({ vertexColors: true }), N);
+
+  const FILL = { trees: 'bush', pylons: 'pylonS', rocks: 'rockS', snow: 'mound', palms: 'bush', crystals: 'crystalS', lava: 'rockS' };
+  function scatter(kind, N, oMin, oMax, sMin, sMax, minD, jitter) {
+    const mesh = new THREE.InstancedMesh(propGeo(kind), new THREE.MeshLambertMaterial({ vertexColors: true }), N);
     const d = new THREE.Object3D();
     let n = 0, tries = 0;
-    while (n < N && tries < 3000) {
+    while (n < N && tries < N * 20) {
       tries++;
-      const i = Math.floor(Math.random() * M), side = Math.random() < 0.5 ? 1 : -1, o = side * kt_rand(16, 110);
-      const x = T.px[i] + T.lx[i] * o + kt_rand(-8, 8), z = T.pz[i] + T.lz[i] * o + kt_rand(-8, 8);
-      if (!farFromTrack(x, z, 20)) continue;
+      const i = Math.floor(Math.random() * M), side = Math.random() < 0.5 ? 1 : -1, o = side * kt_rand(oMin, oMax);
+      const x = T.px[i] + T.lx[i] * o + kt_rand(-jitter, jitter), z = T.pz[i] + T.lz[i] * o + kt_rand(-jitter, jitter);
+      if (!farFromTrack(x, z, minD)) continue;
       d.position.set(x, 0, z); d.rotation.y = Math.random() * 6.28;
-      d.scale.setScalar(kt_rand(0.8, 1.9)); d.updateMatrix();
+      d.scale.setScalar(kt_rand(sMin, sMax)); d.updateMatrix();
       mesh.setMatrixAt(n++, d.matrix);
     }
     mesh.count = n; mesh.instanceMatrix.needsUpdate = true; mesh.frustumCulled = false;
     group.add(mesh);
+  }
+  scatter(FILL[th.scen] || 'bush', 260, 13.5, 24, 0.7, 1.4, 12.8, 2);   // dense roadside filler
+  scatter(th.scen, 200, 22, 80, 0.9, 1.8, 20, 6);                       // mid-distance
+  scatter(th.scen, 110, 80, 220, 1.8, 3.4, 40, 14);                     // far, big
+
+  // merged vertex-coloured helper for furniture
+  function mergeParts(list) {
+    const pos = [], nor = [], col = [], idx = [], c = new THREE.Color();
+    let v = 0;
+    list.forEach(function (p) {
+      const a = p.geo.attributes.position, nn = p.geo.attributes.normal, ix = p.geo.index;
+      c.setHex(p.hex);
+      for (let i = 0; i < a.count; i++) { pos.push(a.getX(i), a.getY(i), a.getZ(i)); nor.push(nn.getX(i), nn.getY(i), nn.getZ(i)); col.push(c.r, c.g, c.b); }
+      for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v);
+      v += a.count;
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    return g;
+  }
+  function bx(w, h, l, x, y, z, hex) { const g = new THREE.BoxGeometry(w, h, l); g.translate(x, y, z); return { geo: g, hex: hex }; }
+  const night = th.id === 'neon' || th.id === 'space' || th.id === 'volcano';
+
+  // light poles (night) / banner poles (day) along both sides
+  (function () {
+    const list = [], glowList = [];
+    for (let i = 4; i < M; i += 9) {
+      const side = (i / 9 | 0) % 2 ? 1 : -1, o = side * (KT_WALL + 1.6);
+      const px = T.px[i] + T.lx[i] * o, pz = T.pz[i] + T.lz[i] * o, yaw = T.ang[i];
+      const parts = night
+        ? [bx(0.4, 9, 0.4, 0, 4.5, 0, 0x2a2d3a), bx(3.2, 0.3, 0.3, -side * 1.5, 9, 0, 0x2a2d3a)]
+        : [bx(0.4, 9, 0.4, 0, 4.5, 0, 0xd8dce6), bx(2.6, 3, 0.1, -side * 1.4, 7.4, 0, th.wall[1])];
+      parts.forEach(function (p) { p.geo.rotateY(yaw); p.geo.translate(px, 0, pz); list.push(p); });
+      if (night) {
+        const hg = new THREE.BoxGeometry(0.9, 0.35, 1.5); hg.translate(-side * 2.9, 8.85, 0); hg.rotateY(yaw); hg.translate(px, 0, pz);
+        glowList.push({ geo: hg, hex: th.edge });
+      }
+    }
+    group.add(new THREE.Mesh(mergeParts(list), new THREE.MeshLambertMaterial({ vertexColors: true })));
+    if (glowList.length) group.add(new THREE.Mesh(mergeParts(glowList), new THREE.MeshBasicMaterial({ vertexColors: true })));
+  })();
+
+  // tyre stacks on the outside of sharp corners
+  (function () {
+    const list = [];
+    let last = -99;
+    for (let i = 0; i < M; i++) {
+      const dA = kt_wrapAng(T.ang[(i + 5) % M] - T.ang[i]);
+      if (Math.abs(dA) > 0.55 && i - last > 3) {
+        last = i;
+        const side = dA > 0 ? -1 : 1, o = side * (KT_WALL + 1.3);   // outside of the turn
+        const x0 = T.px[i] + T.lx[i] * o, z0 = T.pz[i] + T.lz[i] * o;
+        for (let k = 0; k < 3; k++) for (let h = 0; h < 2 - (k === 1 ? 0 : 1) + 1; h++) {
+          const g = new THREE.CylinderGeometry(0.8, 0.8, 0.55, 10); g.translate(x0 + T.tx[i] * (k - 1) * 1.7, 0.3 + h * 0.55, z0 + T.tz[i] * (k - 1) * 1.7);
+          list.push({ geo: g, hex: (h + k) % 2 ? 0xe8e8ee : 0xd02030 });
+        }
+      }
+    }
+    if (list.length) group.add(new THREE.Mesh(mergeParts(list), new THREE.MeshLambertMaterial({ vertexColors: true })));
+  })();
+
+  // billboards along the straights
+  (function () {
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96;
+    const x = cv.getContext('2d');
+    x.fillStyle = '#11141f'; x.fillRect(0, 0, 256, 96);
+    x.fillStyle = '#' + new THREE.Color(th.wall[1]).getHexString(); x.fillRect(0, 0, 256, 8); x.fillRect(0, 88, 256, 8);
+    x.font = 'italic 900 40px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffffff'; x.fillText('SPARK KART', 128, 48);
+    const mat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv) });
+    let placed = 0;
+    for (let i = 20; i < M && placed < 8; i += Math.floor(M / 9)) {
+      const side = placed % 2 ? 1 : -1, o = side * (KT_WALL + 4);
+      const px = T.px[i] + T.lx[i] * o, pz = T.pz[i] + T.lz[i] * o;
+      const board = new THREE.Mesh(new THREE.PlaneGeometry(11, 4.1), mat); board.position.set(px, 6, pz);
+      board.rotation.y = Math.atan2(-side * T.lx[i] - T.tx[i] * 0.8, -side * T.lz[i] - T.tz[i] * 0.8);
+      group.add(board);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.5, 6, 0.5), new THREE.MeshLambertMaterial({ color: 0x2a2d3a })); post.position.set(px, 3, pz); group.add(post);
+      placed++;
+    }
+  })();
+
+  // grandstand by the start line
+  (function () {
+    const list = [];
+    const side = 1, base = KT_WALL + 5, ang = T.ang[0];
+    for (let tier = 0; tier < 4; tier++) {
+      for (let k = -14; k <= 14; k++) {
+        const o = side * (base + tier * 2.2), along = k * 1.7;
+        const wx = T.px[0] + T.lx[0] * o + T.tx[0] * along, wz = T.pz[0] + T.lz[0] * o + T.tz[0] * along;
+        const stepG = new THREE.BoxGeometry(2, 1.0 + tier * 1.1, 1.8); stepG.translate(wx, (1.0 + tier * 1.1) / 2, wz); list.push({ geo: stepG, hex: 0x3a3f50 });
+        const fan = new THREE.BoxGeometry(0.8, 0.9, 0.8); fan.translate(wx, 1.0 + tier * 1.1 + 0.5, wz);
+        const pal = [0xff4a2a, 0xffd23a, 0x3ad8ff, 0xffffff, 0xb14cff, 0x4aff7a]; list.push({ geo: fan, hex: pal[(k * 7 + tier * 3 + 100) % pal.length] });
+      }
+    }
+    group.add(new THREE.Mesh(mergeParts(list), new THREE.MeshLambertMaterial({ vertexColors: true })));
+  })();
+
+  // distant backdrop: silhouettes, sun/moon, stars, clouds (unaffected by fog)
+  (function () {
+    let cx = 0, cz = 0;
+    for (let i = 0; i < M; i++) { cx += T.px[i]; cz += T.pz[i]; }
+    cx /= M; cz /= M;
+    const R = 560, list = [];
+    const city = th.id === 'neon';
+    const bcol = { meadow: 0x3d6a8f, neon: 0x0f1540, canyon: 0x7a3a30, snow: 0xcfe0f2, beach: 0x1f8a86, space: 0x2a1a6a, volcano: 0x1a0a0a }[th.id];
+    for (let k = 0; k < 64; k++) {
+      const a = k / 64 * Math.PI * 2 + Math.random() * 0.05, r = R + Math.random() * 60;
+      const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r;
+      if (city) { const w = 22 + Math.random() * 30, h = 60 + Math.random() * 170; const g = new THREE.BoxGeometry(w, h, w); g.translate(x, h / 2, z); list.push({ geo: g, hex: bcol }); const t2 = new THREE.BoxGeometry(w * 0.9, 2, w * 0.9); t2.translate(x, h * (0.3 + Math.random() * 0.5), z); list.push({ geo: t2, hex: Math.random() < 0.5 ? 0x19e0ff : 0xff4fd8 }); }
+      else if (th.id === 'space') { const rr = 14 + Math.random() * 40; const g = new THREE.SphereGeometry(rr, 10, 8); g.translate(x, 50 + Math.random() * 220, z); list.push({ geo: g, hex: Math.random() < 0.5 ? bcol : 0x5a2f9a }); }
+      else if (th.id === 'beach') { const h = 18 + Math.random() * 40; const g = new THREE.ConeGeometry(55 + Math.random() * 40, h, 7); g.translate(x, h / 2 - 2, z); list.push({ geo: g, hex: bcol }); }
+      else { const h = 70 + Math.random() * 150; const g = new THREE.ConeGeometry(70 + Math.random() * 60, h, 6); g.translate(x, h / 2 - 3, z); list.push({ geo: g, hex: bcol }); if (th.id === 'volcano' && k % 5 === 0) { const l = new THREE.ConeGeometry(18, 22, 6); l.translate(x, h - 8, z); list.push({ geo: l, hex: 0xff5a1f }); } if (th.id === 'snow') { const cap = new THREE.ConeGeometry(30, h * 0.35, 6); cap.translate(x, h * 0.85, z); list.push({ geo: cap, hex: 0xffffff }); } }
+    }
+    group.add(new THREE.Mesh(mergeParts(list), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
+    // sun or moon
+    const discCol = { meadow: 0xfff2b0, neon: 0xa8b8ff, canyon: 0xff8a3a, snow: 0xffffff, beach: 0xfff2b0, space: 0xff7ad8, volcano: 0xff6a2a }[th.id];
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(th.id === 'canyon' || th.id === 'volcano' ? 70 : 42, 24), new THREE.MeshBasicMaterial({ color: discCol, fog: false }));
+    disc.position.set(cx + 300, 150, cz + 520); disc.lookAt(cx, 20, cz); group.add(disc);
+    // stars for night themes
+    if (night) {
+      const pts = [];
+      for (let k = 0; k < 500; k++) { const u = Math.random() * Math.PI * 2, v = Math.random() * 1.2 + 0.1, rr = 800; pts.push(cx + Math.cos(u) * Math.sin(v) * rr, Math.cos(v) * rr * 0.9 + 40, cz + Math.sin(u) * Math.sin(v) * rr); }
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+      group.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 3, sizeAttenuation: false, fog: false })));
+    } else {
+      const cl = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), new THREE.MeshBasicMaterial({ color: th.id === 'canyon' ? 0xffd2b0 : 0xffffff, transparent: true, opacity: 0.9, fog: false }), 28);
+      const d = new THREE.Object3D();
+      for (let k = 0; k < 28; k++) { const a = Math.random() * 6.28, r = 150 + Math.random() * 450; d.position.set(cx + Math.sin(a) * r, 130 + Math.random() * 90, cz + Math.cos(a) * r); d.scale.set(30 + Math.random() * 40, 7 + Math.random() * 6, 14 + Math.random() * 14); d.updateMatrix(); cl.setMatrixAt(k, d.matrix); }
+      cl.instanceMatrix.needsUpdate = true; cl.frustumCulled = false; group.add(cl);
+    }
   })();
 
   // item boxes: 3 across at 6 spots
@@ -581,13 +741,15 @@ function ksnd_tone(ctx, dest, type, f0, f1, t, dur, vol) {
 }
 
 function createAudio() {
-  let ctx = null, master = null, muted = false, eng = null, engG = null, engF = null, musicOn = false, timer = 0, step = 0, nextT = 0, noiseBuf = null;
+  let ctx = null, master = null, sfxG = null, musG = null, muted = false, musicEnabled = true, sfxEnabled = true, eng = null, engG = null, engF = null, musicOn = false, timer = 0, step = 0, nextT = 0, noiseBuf = null;
   function ensure() {
     if (ctx) return true;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ctx = new AC(); master = ctx.createGain(); master.gain.value = muted ? 0 : 0.7; master.connect(ctx.destination);
+      sfxG = ctx.createGain(); sfxG.gain.value = sfxEnabled ? 1 : 0; sfxG.connect(master);
+      musG = ctx.createGain(); musG.gain.value = musicEnabled ? 1 : 0; musG.connect(master);
       const len = Math.floor(ctx.sampleRate * 0.5); noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       return true;
@@ -595,30 +757,30 @@ function createAudio() {
   }
   function unlock() { if (!ensure()) return; if (ctx.state === 'suspended') ctx.resume(); }
   function now() { return ctx.currentTime; }
-  function noise(dur, f0, f1, vol) {
+  function noise(dur, f0, f1, vol, dest) {
     if (!ctx) return;
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = now();
     s.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur);
+    s.connect(f); f.connect(g); g.connect(dest || sfxG); s.start(t); s.stop(t + dur);
   }
-  function beep(high) { if (!ctx) return; ksnd_tone(ctx, master, 'square', high ? 880 : 440, 0, now(), high ? 0.55 : 0.18, 0.18); }
-  function pickup() { if (!ctx) return; const t = now(); ksnd_tone(ctx, master, 'triangle', 660, 0, t, 0.1, 0.22); ksnd_tone(ctx, master, 'triangle', 990, 0, t + 0.08, 0.16, 0.22); }
-  function coin() { if (!ctx) return; const t = now(); ksnd_tone(ctx, master, 'square', 1200, 0, t, 0.06, 0.1); ksnd_tone(ctx, master, 'square', 1700, 0, t + 0.05, 0.1, 0.1); }
-  function boost() { if (!ctx) return; noise(0.7, 400, 3000, 0.5); ksnd_tone(ctx, master, 'sawtooth', 160, 520, now(), 0.5, 0.18); }
-  function hit() { if (!ctx) return; noise(0.35, 900, 120, 0.7); ksnd_tone(ctx, master, 'square', 200, 60, now(), 0.3, 0.25); }
-  function spin() { if (!ctx) return; ksnd_tone(ctx, master, 'sawtooth', 700, 120, now(), 0.9, 0.2); }
+  function beep(high) { if (!ctx) return; ksnd_tone(ctx, sfxG, 'square', high ? 880 : 440, 0, now(), high ? 0.55 : 0.18, 0.18); }
+  function pickup() { if (!ctx) return; const t = now(); ksnd_tone(ctx, sfxG, 'triangle', 660, 0, t, 0.1, 0.22); ksnd_tone(ctx, sfxG, 'triangle', 990, 0, t + 0.08, 0.16, 0.22); }
+  function coin() { if (!ctx) return; const t = now(); ksnd_tone(ctx, sfxG, 'square', 1200, 0, t, 0.06, 0.1); ksnd_tone(ctx, sfxG, 'square', 1700, 0, t + 0.05, 0.1, 0.1); }
+  function boost() { if (!ctx) return; noise(0.7, 400, 3000, 0.5); ksnd_tone(ctx, sfxG, 'sawtooth', 160, 520, now(), 0.5, 0.18); }
+  function hit() { if (!ctx) return; noise(0.35, 900, 120, 0.7); ksnd_tone(ctx, sfxG, 'square', 200, 60, now(), 0.3, 0.25); }
+  function spin() { if (!ctx) return; ksnd_tone(ctx, sfxG, 'sawtooth', 700, 120, now(), 0.9, 0.2); }
   function bump() { if (!ctx) return; noise(0.12, 500, 150, 0.35); }
   function drift() { if (!ctx) return; noise(0.25, 2400, 1800, 0.12); }
-  function tier() { if (!ctx) return; ksnd_tone(ctx, master, 'triangle', 800, 1200, now(), 0.12, 0.18); }
-  function win() { if (!ctx) return; const t = now(); [523, 659, 784, 1047].forEach(function (f, i) { ksnd_tone(ctx, master, 'triangle', f, 0, t + i * 0.13, 0.3, 0.25); }); }
-  function lose() { if (!ctx) return; const t = now(); [440, 392, 330].forEach(function (f, i) { ksnd_tone(ctx, master, 'triangle', f, 0, t + i * 0.18, 0.35, 0.22); }); }
+  function tier() { if (!ctx) return; ksnd_tone(ctx, sfxG, 'triangle', 800, 1200, now(), 0.12, 0.18); }
+  function win() { if (!ctx) return; const t = now(); [523, 659, 784, 1047].forEach(function (f, i) { ksnd_tone(ctx, sfxG, 'triangle', f, 0, t + i * 0.13, 0.3, 0.25); }); }
+  function lose() { if (!ctx) return; const t = now(); [440, 392, 330].forEach(function (f, i) { ksnd_tone(ctx, sfxG, 'triangle', f, 0, t + i * 0.18, 0.35, 0.22); }); }
 
   function startEngine() {
     if (!ensure() || eng) return;
     eng = ctx.createOscillator(); engG = ctx.createGain(); engF = ctx.createBiquadFilter();
     eng.type = 'sawtooth'; eng.frequency.value = 70; engF.type = 'lowpass'; engF.frequency.value = 500; engG.gain.value = 0.0001;
-    eng.connect(engF); engF.connect(engG); engG.connect(master); eng.start();
+    eng.connect(engF); engF.connect(engG); engG.connect(sfxG); eng.start();
   }
   function setEngine(k, boosting) {
     if (!eng) return;
@@ -637,18 +799,22 @@ function createAudio() {
     if (!musicOn || !ctx) return;
     while (nextT < ctx.currentTime + 0.3) {
       const i = step % 16, t = Math.max(nextT, ctx.currentTime);
-      ksnd_tone(ctx, master, 'triangle', mtof(BASS[i]), 0, t, 0.17, 0.12);
-      if (LEAD[i]) ksnd_tone(ctx, master, 'square', mtof(LEAD[i]), 0, t, 0.12, 0.035);
-      if (i % 4 === 0) noise(0.06, 150, 60, 0.35);
-      if (i % 2 === 1) noise(0.03, 7000, 6000, 0.1);
+      ksnd_tone(ctx, musG, 'triangle', mtof(BASS[i]), 0, t, 0.17, 0.12);
+      if (LEAD[i]) ksnd_tone(ctx, musG, 'square', mtof(LEAD[i]), 0, t, 0.12, 0.035);
+      if (i % 4 === 0) noise(0.06, 150, 60, 0.35, musG);
+      if (i % 2 === 1) noise(0.03, 7000, 6000, 0.1, musG);
       nextT += 0.15; step++;
     }
   }
   function startMusic() { if (!ensure() || musicOn) return; musicOn = true; step = 0; nextT = ctx.currentTime + 0.05; timer = setInterval(sched, 100); }
   function stopMusic() { musicOn = false; clearInterval(timer); }
+  function setMusicOn(v) { musicEnabled = v; if (musG) musG.gain.value = v ? 1 : 0; }
+  function setSfxOn(v) { sfxEnabled = v; if (sfxG) sfxG.gain.value = v ? 1 : 0; }
+  function pause() { if (ctx && ctx.state === 'running') ctx.suspend(); }
+  function resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
   function setMuted(m) { muted = m; if (master) master.gain.value = m ? 0 : 0.7; }
   return { unlock: unlock, beep: beep, pickup: pickup, coin: coin, boost: boost, hit: hit, spin: spin, bump: bump, drift: drift, tier: tier,
-    win: win, lose: lose, startEngine: startEngine, setEngine: setEngine, stopEngine: stopEngine, startMusic: startMusic, stopMusic: stopMusic, setMuted: setMuted };
+    win: win, lose: lose, startEngine: startEngine, setEngine: setEngine, stopEngine: stopEngine, startMusic: startMusic, stopMusic: stopMusic, setMuted: setMuted, setMusicOn: setMusicOn, setSfxOn: setSfxOn, pause: pause, resume: resume };
 }
 
 
@@ -703,7 +869,7 @@ function kg_main() {
     kg_$('stage').appendChild(renderer.domElement);
     renderer.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); kg_fatal('فقد المتصفح الرسوميات. أعد تحميل الصفحة.'); });
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.5, 700);
+    camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.5, 1100);
     hemi = new THREE.HemisphereLight(0xffffff, 0x88c488, 1.1); scene.add(hemi);
     sun = new THREE.DirectionalLight(0xfff3d6, 1.6); sun.position.set(60, 120, 40); scene.add(sun);
     audio = createAudio();
@@ -732,6 +898,11 @@ function kg_main() {
   function buyPremium() { toast('\u{1F48E} محتوى مميز: يتفعل بالشراء بعد نشر اللعبة على جوجل بلاي'); }
   let trackIdx = 0, muted = kg_load(K_MUTE, '0') === '1';
   audio.setMuted(muted);
+  const QUAL = [{ n: 'منخفضة', pr: 1.0 }, { n: 'متوسطة', pr: 1.5 }, { n: 'عالية', pr: 2.0 }], SENS = [{ n: 'هادئ', v: 0.8 }, { n: 'عادي', v: 1.0 }, { n: 'سريع', v: 1.25 }];
+  const set = { music: kg_load('sparkkart_music', '1') === '1', sfx: kg_load('sparkkart_sfx', '1') === '1', q: Math.max(0, Math.min(2, parseInt(kg_load('sparkkart_q', '1'), 10) || 1)), s: Math.max(0, Math.min(2, parseInt(kg_load('sparkkart_s', '1'), 10) || 1)) };
+  audio.setMusicOn(set.music); audio.setSfxOn(set.sfx);
+  function applyQuality() { maxPr = Math.min(window.devicePixelRatio || 1, QUAL[set.q].pr); pr = maxPr; renderer.setPixelRatio(pr); renderer.setSize(window.innerWidth, window.innerHeight); }
+  applyQuality();
   function drvById(id) { for (let i = 0; i < KK_DRIVERS.length; i++) if (KK_DRIVERS[i].id === id) return KK_DRIVERS[i]; return KK_DRIVERS[0]; }
 
   // ---------- elements ----------
@@ -950,7 +1121,7 @@ function kg_main() {
       }
     }
     const f = kg_clamp(r.speed / 16, 0.35, 1);
-    let tr = r.driftDir !== 0 ? r.driftDir * (1.25 + r.steer * r.driftDir * 0.5) : r.steer * 1.85 * f * d.grip;
+    let tr = r.driftDir !== 0 ? r.driftDir * (1.25 + r.steer * r.driftDir * 0.5) : r.steer * 1.85 * f * d.grip * (r.isPlayer ? SENS[set.s].v : 1);
     if (r.spinT > 0) tr = 0;
     if (r.speed > 1) r.h += tr * dt;
     r.x += Math.sin(r.h) * r.speed * dt; r.z += Math.cos(r.h) * r.speed * dt;
@@ -1057,6 +1228,40 @@ function kg_main() {
   }
 
   // ---------- flow ----------
+  let pausedFrom = null, settingsFrom = 'menu';
+  function pauseGame() {
+    if (state !== 'race' && state !== 'count') return;
+    pausedFrom = state; state = 'paused';
+    input.l = input.r = input.drift = false;
+    audio.pause(); kg_$('pause').classList.remove('hide');
+  }
+  function resumeGame() {
+    if (state !== 'paused') return;
+    kg_$('pause').classList.add('hide'); kg_$('settings').classList.add('hide');
+    state = pausedFrom; audio.resume(); last = 0;
+  }
+  function openSettings(from) { settingsFrom = from; renderSettings(); elStart.classList.add('hide'); kg_$('pause').classList.add('hide'); kg_$('settings').classList.remove('hide'); }
+  function closeSettings() {
+    kg_$('settings').classList.add('hide');
+    if (settingsFrom === 'pause') kg_$('pause').classList.remove('hide'); else { elStart.classList.remove('hide'); refreshStart(); }
+  }
+  function renderSettings() {
+    const box = kg_$('setBox'); box.textContent = '';
+    function row(label, opts, cur, fn) {
+      const r = document.createElement('div'); r.className = 'srow';
+      const l = document.createElement('div'); l.className = 'slbl'; l.textContent = label; r.appendChild(l);
+      const c = document.createElement('div'); c.className = 'row';
+      opts.forEach(function (o, i) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i === cur ? ' sel' : ''); b.textContent = o; b.onclick = function () { fn(i); renderSettings(); }; c.appendChild(b); });
+      r.appendChild(c); box.appendChild(r);
+    }
+    row('\u{1F3B5} الموسيقى', ['تشغيل', 'إيقاف'], set.music ? 0 : 1, function (i) { set.music = i === 0; kg_save('sparkkart_music', set.music ? 1 : 0); audio.setMusicOn(set.music); });
+    row('\u{1F50A} المؤثرات الصوتية', ['تشغيل', 'إيقاف'], set.sfx ? 0 : 1, function (i) { set.sfx = i === 0; kg_save('sparkkart_sfx', set.sfx ? 1 : 0); audio.setSfxOn(set.sfx); });
+    row('\u{1F5A5}\uFE0F جودة الرسومات', QUAL.map(function (q) { return q.n; }), set.q, function (i) { set.q = i; kg_save('sparkkart_q', i); applyQuality(); });
+    row('\u{1F3AE} حساسية التوجيه', SENS.map(function (q) { return q.n; }), set.s, function (i) { set.s = i; kg_save('sparkkart_s', i); });
+  }
+  function restartRace() { kg_$('pause').classList.add('hide'); audio.resume(); state = 'menu'; startRace(); }
+  function quitToMenu() { kg_$('pause').classList.add('hide'); audio.resume(); toMenu(); }
+
   function startRace() {
     audio.unlock(); audio.startMusic(); audio.startEngine();
     buildRacers(); player = racers[0]; placeRacers(); updateRanks();
@@ -1156,6 +1361,7 @@ function kg_main() {
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') input.r = true;
     else if (k === ' ' || k === 'Shift') input.drift = true;
     else if ((k === 'e' || k === 'E' || k === 'ArrowUp' || k === 'Enter') && state === 'race' && player) useItem(player);
+    else if (k === 'p' || k === 'P' || k === 'Escape') { if (state === 'paused') resumeGame(); else pauseGame(); }
     if (k === ' ' || k.indexOf('Arrow') === 0) e.preventDefault();
   });
   window.addEventListener('keyup', function (e) {
@@ -1165,6 +1371,13 @@ function kg_main() {
     else if (k === ' ' || k === 'Shift') input.drift = false;
   });
   kg_$('playBtn').onclick = startRace;
+  kg_$('pauseBtn').addEventListener('pointerdown', function (e) { e.preventDefault(); pauseGame(); });
+  kg_$('resumeBtn').onclick = resumeGame; kg_$('restartBtn').onclick = restartRace; kg_$('quitBtn').onclick = quitToMenu;
+  kg_$('setPauseBtn').onclick = function () { openSettings('pause'); };
+  kg_$('setBtn').onclick = function () { openSettings('menu'); };
+  kg_$('setBack').onclick = closeSettings;
+  window.addEventListener('blur', pauseGame);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pauseGame(); });
   kg_$('garBtn').onclick = function () { renderGarage(); elStart.classList.add('hide'); elGarage.classList.remove('hide'); };
   kg_$('garBack').onclick = function () { elGarage.classList.add('hide'); elStart.classList.remove('hide'); refreshStart(); };
   kg_$('againBtn').onclick = startRace;
@@ -1244,6 +1457,7 @@ function kg_main() {
     if (!(dt > 0)) dt = 0.016; if (dt > 0.05) dt = 0.05;
     const raw = dt; dtS += (dt - dtS) * 0.35; dt = dtS;
 
+    if (state === 'paused') { last = 0; renderer.render(scene, camera); return; }
     if (state === 'count') {
       countT -= dt;
       const c = Math.ceil(countT);
