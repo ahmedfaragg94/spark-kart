@@ -125,7 +125,16 @@ const KT_THEMES = [
     pts: [[0, -210], [130, -210], [240, -130], [230, -10], [120, 30], [170, 120], [100, 230], [-30, 200], [-60, 100], [-170, 150], [-260, 60], [-200, -70], [-110, -130]] },
   { name: '\u{1F30B} وادي البراكين', id: 'volcano', access: 'premium', sky: 0x3a0f10, fog: 0x4d1a14, near: 70, far: 360, ground: 0x2a1210, road: 0x4a3236, road2: 0x573b40,
     wall: [0x1c0e0e, 0xff5a1f], edge: 0xffd23a, hemi: [0xffd9c0, 0x7a2a1a, 1.4], sun: [0xff9a60, 1.3], scen: 'lava', scale: 0.74,
-    pts: [[0, -190], [110, -220], [230, -150], [260, -30], [170, 40], [250, 140], [160, 230], [30, 170], [-50, 240], [-180, 210], [-250, 100], [-170, 20], [-260, -80], [-140, -140]] }
+    pts: [[0, -190], [110, -220], [230, -150], [260, -30], [170, 40], [250, 140], [160, 230], [30, 170], [-50, 240], [-180, 210], [-250, 100], [-170, 20], [-260, -80], [-140, -140]] },
+  { name: '\u{1F332}\u{1F319} غابة الظلام', id: 'nforest', access: 'coins', cost: 1000, hard: true, sky: 0x0b1030, fog: 0x0b1538, near: 60, far: 300, ground: 0x10301c, road: 0x23262f, road2: 0x2c303b,
+    wall: [0x0d1a14, 0x39ff88], edge: 0x39ff88, hemi: [0xaecbff, 0x1a3a2a, 0.95], sun: [0x9ab8ff, 1.0], scen: 'trees', scale: 0.74,
+    pts: [[0, -200], [150, -210], [260, -120], [200, -30], [90, -60], [60, 40], [170, 90], [250, 170], [150, 250], [20, 200], [-60, 260], [-200, 230], [-250, 120], [-205, 55], [-240, -20], [-220, -130], [-110, -170]] },
+  { name: '\u{1F9CA} ممر الجليد', id: 'ice', access: 'coins', cost: 1400, hard: true, sky: 0xb8dcff, fog: 0xcfe8ff, near: 80, far: 380, ground: 0xe8f3ff, road: 0x2a3550, road2: 0x333f5e,
+    wall: [0x203452, 0x6fe0ff], edge: 0x6fe0ff, hemi: [0xffffff, 0x9ab8e0, 1.15], sun: [0xffffff, 1.6], scen: 'snow', scale: 0.74,
+    pts: [[0, -190], [170, -200], [270, -90], [230, 30], [110, 0], [90, 100], [210, 150], [190, 260], [50, 270], [-40, 190], [-150, 250], [-260, 160], [-190, 60], [-270, -30], [-200, -120], [-90, -90]] },
+  { name: '\u{1F525} حلبة الجحيم', id: 'inferno', access: 'premium', hard: true, sky: 0x2a0606, fog: 0x401008, near: 60, far: 300, ground: 0x24100c, road: 0x3a2428, road2: 0x452c30,
+    wall: [0x160808, 0xff3a1a], edge: 0xff9a2a, hemi: [0xffc8a8, 0x6a1a10, 1.2], sun: [0xff8050, 1.4], scen: 'lava', scale: 0.74,
+    pts: [[0, -210], [130, -230], [250, -170], [280, -40], [190, 20], [110, -30], [40, 50], [130, 130], [270, 150], [220, 260], [90, 230], [-10, 150], [-90, 240], [-230, 250], [-280, 130], [-222, 60], [-280, -30], [-230, -150], [-120, -190]] }
 ];
 
 function kt_rand(a, b) { return a + Math.random() * (b - a); }
@@ -285,8 +294,8 @@ function createTrack(scene, themeIdx) {
     for (let i = 0; i < M; i += 2) { const dx = x - T.px[i], dz = z - T.pz[i]; if (dx * dx + dz * dz < m2) return false; }
     return true;
   }
-  th.leaf = th.id === 'beach' ? 0x2fbf6a : th.id === 'snow' ? 0x3a8a6a : 0x2f8f3a;
-  th.rock = th.id === 'volcano' ? 0x2a1a1a : th.id === 'space' ? 0x4a3a7a : 0x8a5a3a;
+  th.leaf = th.id === 'beach' ? 0x2fbf6a : th.id === 'snow' ? 0x3a8a6a : th.id === 'nforest' ? 0x1f6a3a : 0x2f8f3a;
+  th.rock = (th.id === 'volcano' || th.id === 'inferno') ? 0x2a1a1a : th.id === 'space' ? 0x4a3a7a : 0x8a5a3a;
   function propGeo(kind) {
     const parts = [];
     function add(geo, x, y, z, hex) { geo.translate(x, y, z); parts.push({ geo: geo, hex: hex }); }
@@ -358,7 +367,7 @@ function createTrack(scene, themeIdx) {
     return g;
   }
   function bx(w, h, l, x, y, z, hex) { const g = new THREE.BoxGeometry(w, h, l); g.translate(x, y, z); return { geo: g, hex: hex }; }
-  const night = th.id === 'neon' || th.id === 'space' || th.id === 'volcano';
+  const night = th.id === 'neon' || th.id === 'space' || th.id === 'volcano' || th.id === 'nforest' || th.id === 'inferno';
 
   // light poles (night) / banner poles (day) along both sides
   (function () {
@@ -441,19 +450,19 @@ function createTrack(scene, themeIdx) {
     cx /= M; cz /= M;
     const R = 560, list = [];
     const city = th.id === 'neon';
-    const bcol = { meadow: 0x3d6a8f, neon: 0x0f1540, canyon: 0x7a3a30, snow: 0xcfe0f2, beach: 0x1f8a86, space: 0x2a1a6a, volcano: 0x1a0a0a }[th.id];
+    const bcol = { meadow: 0x3d6a8f, neon: 0x0f1540, canyon: 0x7a3a30, snow: 0xcfe0f2, beach: 0x1f8a86, space: 0x2a1a6a, volcano: 0x1a0a0a, nforest: 0x0a1a2a, ice: 0xcfe0f2, inferno: 0x1a0606 }[th.id];
     for (let k = 0; k < 64; k++) {
       const a = k / 64 * Math.PI * 2 + Math.random() * 0.05, r = R + Math.random() * 60;
       const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r;
       if (city) { const w = 22 + Math.random() * 30, h = 60 + Math.random() * 170; const g = new THREE.BoxGeometry(w, h, w); g.translate(x, h / 2, z); list.push({ geo: g, hex: bcol }); const t2 = new THREE.BoxGeometry(w * 0.9, 2, w * 0.9); t2.translate(x, h * (0.3 + Math.random() * 0.5), z); list.push({ geo: t2, hex: Math.random() < 0.5 ? 0x19e0ff : 0xff4fd8 }); }
       else if (th.id === 'space') { const rr = 14 + Math.random() * 40; const g = new THREE.SphereGeometry(rr, 10, 8); g.translate(x, 50 + Math.random() * 220, z); list.push({ geo: g, hex: Math.random() < 0.5 ? bcol : 0x5a2f9a }); }
       else if (th.id === 'beach') { const h = 18 + Math.random() * 40; const g = new THREE.ConeGeometry(55 + Math.random() * 40, h, 7); g.translate(x, h / 2 - 2, z); list.push({ geo: g, hex: bcol }); }
-      else { const h = 70 + Math.random() * 150; const g = new THREE.ConeGeometry(70 + Math.random() * 60, h, 6); g.translate(x, h / 2 - 3, z); list.push({ geo: g, hex: bcol }); if (th.id === 'volcano' && k % 5 === 0) { const l = new THREE.ConeGeometry(18, 22, 6); l.translate(x, h - 8, z); list.push({ geo: l, hex: 0xff5a1f }); } if (th.id === 'snow') { const cap = new THREE.ConeGeometry(30, h * 0.35, 6); cap.translate(x, h * 0.85, z); list.push({ geo: cap, hex: 0xffffff }); } }
+      else { const h = 70 + Math.random() * 150; const g = new THREE.ConeGeometry(70 + Math.random() * 60, h, 6); g.translate(x, h / 2 - 3, z); list.push({ geo: g, hex: bcol }); if ((th.id === 'volcano' || th.id === 'inferno') && k % 5 === 0) { const l = new THREE.ConeGeometry(18, 22, 6); l.translate(x, h - 8, z); list.push({ geo: l, hex: 0xff5a1f }); } if (th.id === 'snow' || th.id === 'ice') { const cap = new THREE.ConeGeometry(30, h * 0.35, 6); cap.translate(x, h * 0.85, z); list.push({ geo: cap, hex: 0xffffff }); } }
     }
     group.add(new THREE.Mesh(mergeParts(list), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })));
     // sun or moon
-    const discCol = { meadow: 0xfff2b0, neon: 0xa8b8ff, canyon: 0xff8a3a, snow: 0xffffff, beach: 0xfff2b0, space: 0xff7ad8, volcano: 0xff6a2a }[th.id];
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(th.id === 'canyon' || th.id === 'volcano' ? 70 : 42, 24), new THREE.MeshBasicMaterial({ color: discCol, fog: false }));
+    const discCol = { meadow: 0xfff2b0, neon: 0xa8b8ff, canyon: 0xff8a3a, snow: 0xffffff, beach: 0xfff2b0, space: 0xff7ad8, volcano: 0xff6a2a, nforest: 0xa8b8ff, ice: 0xffffff, inferno: 0xff6a2a }[th.id];
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(th.id === 'canyon' || th.id === 'volcano' || th.id === 'inferno' ? 70 : 42, 24), new THREE.MeshBasicMaterial({ color: discCol, fog: false }));
     disc.position.set(cx + 300, 150, cz + 520); disc.lookAt(cx, 20, cz); group.add(disc);
     // stars for night themes
     if (night) {
@@ -513,6 +522,19 @@ function createTrack(scene, themeIdx) {
     group.add(o); orbs.push(o);
   });
 
+  // oil slicks: slow and unsettle anyone who drives over them
+  const slicks = [];
+  const slickGeo = new THREE.CircleGeometry(2.8, 16).rotateX(-Math.PI / 2);
+  const slickMat = new THREE.MeshBasicMaterial({ color: 0x1b1030 }), slickRing = new THREE.MeshBasicMaterial({ color: 0x7a4cff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+  const nSlick = th.hard ? 14 : 5;
+  for (let q = 0; q < nSlick; q++) {
+    const i = Math.floor((q + 0.35 + Math.random() * 0.3) / nSlick * M), k = kt_rand(-6, 6);
+    const x = T.px[i] + T.lx[i] * k, z = T.pz[i] + T.lz[i] * k;
+    const a = new THREE.Mesh(slickGeo, slickMat); a.position.set(x, 0.07, z); group.add(a);
+    const b = new THREE.Mesh(slickGeo, slickRing); b.position.set(x, 0.09, z); b.scale.set(0.8, 1, 0.8); group.add(b);
+    slicks.push({ x: x, z: z });
+  }
+
   // boost pads
   const pads = [];
   const padMat = new THREE.MeshBasicMaterial({ color: 0xffe14a, side: THREE.DoubleSide });
@@ -569,7 +591,7 @@ function createTrack(scene, themeIdx) {
     const i = ((-iBack) % M + M) % M;
     return { x: T.px[i] + T.lx[i] * col * 3.6, z: T.pz[i] + T.lz[i] * col * 3.6, h: T.ang[i], back: back / T.sp };
   }
-  return { T: T, theme: th, group: group, boxes: boxes, orbs: orbs, pads: pads, coins: coins, update: update, resetItems: resetItems, dispose: dispose, slot: slot };
+  return { T: T, theme: th, group: group, boxes: boxes, slicks: slicks, orbs: orbs, pads: pads, coins: coins, update: update, resetItems: resetItems, dispose: dispose, slot: slot };
 }
 
 
@@ -853,7 +875,8 @@ function kg_driverSvg(d) {
 function kg_main() {
   const LAPS = 3, NRACERS = 8, MAXV = 36, ACC = 22;
   const REWARD = [100, 70, 50, 40, 30, 20, 12, 6];
-  const DIFFS = [{ n: 'سهل', base: 0.84, rb: 0.6, m: 0.8 }, { n: 'متوسط', base: 0.91, rb: 1.0, m: 1.0 }, { n: 'صعب', base: 0.97, rb: 1.4, m: 1.5 }];
+  const DIFFS = [{ n: 'سهل', base: 0.84, rb: 0.6, m: 0.8 }, { n: 'متوسط', base: 0.91, rb: 1.0, m: 1.0 }, { n: 'صعب', base: 0.97, rb: 1.4, m: 1.5 }, { n: 'جنوني', base: 1.03, rb: 1.9, m: 2.2 }];
+  const UNLOCK_ALL = true;   // TESTING: opens every track and driver. Set to false before publishing.
   const ITEMS = { turbo: { icon: '\u{1F680}', n: 'نيترو' }, missile: { icon: '\u{1F3AF}', n: 'صاروخ موجّه' }, mine: { icon: '\u{1F4A3}', n: 'لغم' }, shield: { icon: '\u{1F6E1}️', n: 'درع' }, bolt: { icon: '⚡', n: 'صاعقة' } };
   const ORD = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'];
   const K_COINS = 'sparkkart_coins', K_OWNED = 'sparkkart_owned', K_DRV = 'sparkkart_driver', K_TOWN = 'sparkkart_trkown', K_MUTE = 'sparkkart_mute', K_DIFF = 'sparkkart_diff';
@@ -889,11 +912,11 @@ function kg_main() {
   let drvId = kg_load(K_DRV, 'blaze'); if (owned.indexOf(drvId) < 0) drvId = 'blaze';
   let tOwn; try { tOwn = JSON.parse(kg_load(K_TOWN, '[]')); } catch (e) { tOwn = []; }
   if (!Array.isArray(tOwn)) tOwn = [];
-  let diffIdx = Math.max(0, Math.min(2, parseInt(kg_load(K_DIFF, '1'), 10) || 1));
+  let diffIdx = Math.max(0, Math.min(3, parseInt(kg_load(K_DIFF, '2'), 10) || 2));
   // TEST ONLY: open the game with ?premium to preview premium content before Google Play billing exists
   const TEST_PREMIUM = /[?&#]premium/.test(window.location.href);
-  function trackOpen(i) { const t = KT_THEMES[i]; return t.access === 'free' || tOwn.indexOf(t.id) >= 0 || (t.access === 'premium' && TEST_PREMIUM); }
-  function driverOpen(d) { return owned.indexOf(d.id) >= 0 || (d.access === 'premium' && TEST_PREMIUM); }
+  function trackOpen(i) { const t = KT_THEMES[i]; return UNLOCK_ALL || t.access === 'free' || tOwn.indexOf(t.id) >= 0 || (t.access === 'premium' && TEST_PREMIUM); }
+  function driverOpen(d) { return UNLOCK_ALL || owned.indexOf(d.id) >= 0 || (d.access === 'premium' && TEST_PREMIUM); }
   // hook for Google Play Billing later
   function buyPremium() { toast('\u{1F48E} محتوى مميز: يتفعل بالشراء بعد نشر اللعبة على جوجل بلاي'); }
   let trackIdx = 0, muted = kg_load(K_MUTE, '0') === '1';
@@ -993,7 +1016,7 @@ function kg_main() {
       r.x = s.x; r.z = s.z; r.h = s.h; r.speed = 0; r.steer = 0;
       r.idx = ((Math.round(-s.back) % T.M) + T.M) % T.M; r.prevI = r.idx; r.cum = -s.back; r.prog = r.cum;
       r.boostT = 0; r.spinT = 0; r.shieldT = 0; r.shieldHits = 0; r.driftDir = 0; r.driftT = 0; r.driftLvl = 0; r.item = null; r.itemT = 0;
-      r.wlvl = 0; r.armor = r.drv.armor || 0; r.nextNitro = 6 + Math.random() * 6;
+      r.wlvl = 0; r.slipT = 0; r.armor = r.drv.armor || 0; r.nextNitro = 6 + Math.random() * 6;
       r.finished = false; r.finishTime = 0; r.bumpCd = 0; r.aiOff = r.aiBase; r.rank = 0; r.rb = 1; r.spinAng = 0; r.speedMul = 1;
       r.model.group.position.set(r.x, 0, r.z);
       r.model.update(0, { speed: 0, steer: 0, boost: false, shield: false, spin: 0, drift: 0, h: r.h });
@@ -1171,6 +1194,13 @@ function kg_main() {
         if (dx * dx + dz * dz < 5) { c.userData.on = false; c.visible = false; raceCoins++; audio.coin(); }
       }
     }
+    // oil slicks
+    if (r.slipT > 0) r.slipT -= dt;
+    for (let i = 0; i < track.slicks.length; i++) {
+      const sl = track.slicks[i], dx = sl.x - r.x, dz = sl.z - r.z;
+      if (dx * dx + dz * dz < 6.5 && r.slipT <= 0 && r.spinT <= 0) { r.slipT = 1.0; r.speed *= 0.72; if (r.isPlayer) { audio.drift(); toast('\u{1F6E2}\uFE0F بقعة زيت!'); shake = Math.max(shake, 0.2); } }
+    }
+    if (r.slipT > 0) { r.h += Math.sin(raceT * 38 + r.n) * 1.6 * dt; r.speed = Math.min(r.speed, MAXV * d.top * 0.78); }
     // mines
     for (let i = 0; i < hazards.length; i++) {
       const h = hazards[i];
