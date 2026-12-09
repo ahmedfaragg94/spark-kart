@@ -137,6 +137,12 @@ const KT_THEMES = [
     pts: [[0, -210], [130, -230], [250, -170], [280, -40], [190, 20], [110, -30], [40, 50], [130, 130], [270, 150], [220, 260], [90, 230], [-10, 150], [-90, 240], [-230, 250], [-280, 130], [-222, 60], [-280, -30], [-230, -150], [-120, -190]] }
 ];
 
+function kt_disposeTree(root) {
+  root.traverse(function (o) {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); }); }
+  });
+}
 function kt_rand(a, b) { return a + Math.random() * (b - a); }
 
 // pure math: closed Catmull-Rom -> evenly spaced samples with tangent/left vectors
@@ -317,7 +323,7 @@ function createTrack(scene, themeIdx) {
       const a = p.geo.attributes.position, ix = p.geo.index;
       c.setHex(p.hex);
       for (let i = 0; i < a.count; i++) { pos.push(a.getX(i), a.getY(i), a.getZ(i)); col.push(c.r, c.g, c.b); }
-      for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v);
+      if (ix) { for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v); } else { for (let i = 0; i < a.count; i++) idx.push(i + v); }
       v += a.count;
     });
     const g = new THREE.BufferGeometry();
@@ -356,7 +362,7 @@ function createTrack(scene, themeIdx) {
       const a = p.geo.attributes.position, nn = p.geo.attributes.normal, ix = p.geo.index;
       c.setHex(p.hex);
       for (let i = 0; i < a.count; i++) { pos.push(a.getX(i), a.getY(i), a.getZ(i)); nor.push(nn.getX(i), nn.getY(i), nn.getZ(i)); col.push(c.r, c.g, c.b); }
-      for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v);
+      if (ix) { for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v); } else { for (let i = 0; i < a.count; i++) idx.push(i + v); }
       v += a.count;
     });
     const g = new THREE.BufferGeometry();
@@ -582,7 +588,7 @@ function createTrack(scene, themeIdx) {
     });
     coins.forEach(function (c) { if (c.userData.on) c.rotation.y += dt * 4; });
   }
-  function dispose() { scene.remove(group); }
+  function dispose() { scene.remove(group); kt_disposeTree(group); }
 
   // grid slot: row/col behind the line
   function slot(n) {
@@ -625,7 +631,7 @@ function kk_merge(parts) {
     const a = p.g.attributes.position, n = p.g.attributes.normal, ix = p.g.index;
     c.setHex(p.c);
     for (let i = 0; i < a.count; i++) { pos.push(a.getX(i), a.getY(i), a.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(c.r, c.g, c.b); }
-    for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v);
+    if (ix) { for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + v); } else { for (let i = 0; i < a.count; i++) idx.push(i + v); }
     v += a.count;
   });
   const g = new THREE.BufferGeometry();
@@ -898,6 +904,7 @@ function kg_main() {
     audio = createAudio();
   } catch (err) { kg_fatal('تعذّر تشغيل الرسوميات ثلاثية الأبعاد على هذا الجهاز.\n' + (err && err.message ? err.message : err)); return; }
   window.__sparkLoaded = true;
+  window.__dbg = { renderer: renderer };
   window.addEventListener('resize', function () {
     renderer.setSize(window.innerWidth, window.innerHeight);
     camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
@@ -998,7 +1005,7 @@ function kg_main() {
     applyTheme(); buildMini();
   }
   function buildRacers() {
-    racers.forEach(function (r) { scene.remove(r.model.group); });
+    racers.forEach(function (r) { scene.remove(r.model.group); kt_disposeTree(r.model.group); });
     racers = [];
     const pd = drvById(drvId), df = DIFFS[diffIdx];
     const others = KK_DRIVERS.filter(function (d) { return d.id !== pd.id; });
